@@ -133,3 +133,49 @@ Manually tested user registration and login endpoints with cURL. Used the return
 
 📈 **Tomorrow's Focus**
 **Day 4: Three.js Scene Setup + WebGL Optimization + Product Viewer**. We will shift our focus to the frontend. We'll set up a basic React application, configure a Three.js scene, and build our first interactive 3D product viewer. We'll also start applying core WebGL optimization principles.
+
+---
+
+# Week 1, Day 4 — Three.js Scene Setup & Product Viewer
+---
+🎯 **Feature Built**
+Scaffolded a React application using Vite. Created a foundational 3D scene using `@react-three/fiber` and `@react-three/drei`. Built a `ProductViewer` component that fetches product data from our API and renders a 3D model.
+
+🎬 **Animation Details**
+Established the core 3D rendering pipeline. The `ProductViewer` component can now dynamically load any 3D model specified in our database. The scene includes `OrbitControls` for interactive camera movement.
+
+💡 **Engineering Decisions**
+- **Vite**: Chosen for its speed and simplicity, making frontend development efficient.
+- **R3F**: Opted for this library because it integrates seamlessly with React's component model and state management, providing a familiar developer experience.
+- **Dynamic Loading**: We're fetching the 3D model URL from the API, which means we can change the product model on the backend without changing the frontend code. This is a core principle of our enterprise architecture.
+- **Initial Optimization**: Included `dpr` limiting and `Suspense` for a better user experience from the start.
+
+⚡ **Performance Results**
+Initial performance is good. The base scene is lightweight. The `OrbitControls` run smoothly. We'll start monitoring WebGL metrics (draw calls, frame time) on subsequent days.
+
+✅ **Functionality Working**
+The React application renders a 3D canvas. The `ProductViewer` component fetches data from the backend. The placeholder cube appears, confirming our scene is working and ready to load real assets.
+
+🔒 **Security Additions**
+Added `path` to the Express server to serve static assets, but this is an initial development setup. In production, we'll use a CDN.
+
+🧪 **Tests**
+Manually verified that the frontend can connect to the backend and that a 3D scene is rendering correctly in the browser.
+
+📊 **Logs & Monitoring**
+Vite's dev server provides real-time logs. The backend logs show a successful `GET` request to the products endpoint.
+
+🐳 **Docker & CI Status**
+Our `docker-compose` setup is stable. The frontend now runs on its own dev server, separate from the backend container.
+
+🗂️ **Git Summary**
+- Branch: `main`
+- Commit: `feat: setup react frontend with three.js product viewer`
+
+🚀 **Production Considerations**
+- The dummy `.gltf` file will be replaced with properly optimized, compressed assets.
+- We will need a production build process for our React app.
+- Assets will be served from a CDN, not directly from our backend server.
+
+📈 **Tomorrow's Focus**
+**Day 5: Physics Integration + Particle Systems + Shader Effects**. This is where we make our animations come alive. We will add realistic physics to our 3D models and implement custom particle systems for effects like bubbles or splashes, using a physics library and custom shaders.

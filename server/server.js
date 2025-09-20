@@ -6,6 +6,7 @@ const dotenv = require('dotenv');
 const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
+const path = require('path');
 const productRoutes = require('./routes/productRoutes');
 const authRoutes = require('./routes/authRoutes');
 const cartRoutes = require('./routes/cartRoutes');
@@ -26,6 +27,9 @@ app.use(cors());
 app.use(morgan('dev')); 
 // Body parser: Parses incoming JSON requests
 app.use(express.json()); 
+
+// Serve static files
+app.use(express.static(path.join(__dirname, 'public')));
 
 // --- Database Connection ---
 mongoose.connect(MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
