@@ -1,0 +1,16 @@
+# File: .gitignore
+
+# Node.js
+node_modules/
+.env
+npm-debug.log*
+
+# Docker
+.dockerignore
+
+# Logs
+logs/
+
+# Development
+dist/
+.DS_Store
