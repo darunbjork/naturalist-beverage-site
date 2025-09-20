@@ -42,3 +42,47 @@ No formal tests yet, but confirmed functionality with `docker-compose up` and a 
 
 📈 **Tomorrow's Focus**
 **Day 2: Product Catalog API + MongoDB + 3D Model Management**. We will define our database schema for products, create API endpoints for CRUD operations, and establish a plan for managing our 3D model data. This will lay the groundwork for our e-commerce functionality.
+
+---
+
+# Week 1, Day 2 — Product Catalog API & 3D Model Management
+---
+🎯 **Feature Built**
+Implemented a complete CRUD API for managing products. The API now has endpoints for creating, retrieving, updating, and deleting products.
+
+🎬 **Animation Details**
+Designed the database schema to store crucial 3D asset data: `gltf` model paths, LOD variations, and texture maps. This is the first step toward building our dynamic animation system.
+
+💡 **Engineering Decisions**
+- **Rich Schema**: Instead of a generic product schema, we've included specific fields for 3D assets. This prevents us from hardcoding asset paths on the frontend, making the site dynamic and easier to manage.
+- **RESTful API**: Following a RESTful design pattern makes our API predictable and easy to use for the frontend.
+- **Data Validation**: Using Mongoose's built-in validation ensures that all product data is correctly formatted before it's saved to the database.
+
+⚡ **Performance Results**
+N/A. Current performance is focused on backend API latency. Once populated, we will add indices for faster query times.
+
+✅ **Functionality Working**
+The API endpoints are fully functional. Products can be created, retrieved, and modified via HTTP requests. The data is persisted in the MongoDB container.
+
+🔒 **Security Additions**
+Input validation via Mongoose helps prevent malformed data from entering our database, reducing potential attack vectors.
+
+🧪 **Tests**
+Manually tested all CRUD endpoints using cURL/Postman. Confirmed that a new product can be created and is saved to the database.
+
+📊 **Logs & Monitoring**
+`morgan` logs each API request (POST, GET, etc.), allowing us to monitor traffic and API usage.
+
+🐳 **Docker & CI Status**
+The `docker-compose` setup continues to work seamlessly, with the Express server connecting to the MongoDB container. No changes were needed to the Docker files.
+
+🗂️ **Git Summary**
+- Branch: `main`
+- Commit: `feat: setup product catalog API with 3D model data schema`
+
+🚀 **Production Considerations**
+- For a production environment, we would protect the `POST`, `PUT`, and `DELETE` endpoints with authentication and authorization middleware.
+- The `gltf` and texture paths will need to be served from a high-performance content delivery network (CDN) like AWS S3 or Cloudflare for fast loading times.
+
+📈 **Tomorrow's Focus**
+**Day 3: E-commerce Authentication + JWT + Cart Persistence**. We will implement a secure authentication system using JWT (JSON Web Tokens) and start building out the shopping cart functionality, persisting it in Redis for a fast user experience.

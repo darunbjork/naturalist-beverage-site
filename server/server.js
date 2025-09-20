@@ -6,6 +6,7 @@ const dotenv = require('dotenv');
 const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
+const productRoutes = require('./routes/productRoutes');
 
 // Load environment variables from .env file
 dotenv.config();
@@ -33,6 +34,9 @@ mongoose.connect(MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true 
 app.get('/', (req, res) => {
   res.send('Welcome to the Naturalist Beverage API!');
 });
+
+// Mount the router
+app.use('/api/products', productRoutes);
 
 // --- Server Start ---
 app.listen(PORT, () => {
