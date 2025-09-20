@@ -16,6 +16,7 @@ services:
       - ./server/.env
     depends_on:
       - mongo
+      - redis # Add dependency on Redis
 
   mongo:
     image: mongo:5.0
@@ -25,6 +26,13 @@ services:
       - "27018:27017"
     volumes:
       - mongo-data:/data/db
+
+  redis:
+    image: redis:6.2-alpine
+    container_name: naturalist-redis
+    restart: always
+    ports:
+      - "6379:6379"
 
 volumes:
   mongo-data:

@@ -86,3 +86,50 @@ The `docker-compose` setup continues to work seamlessly, with the Express server
 
 📈 **Tomorrow's Focus**
 **Day 3: E-commerce Authentication + JWT + Cart Persistence**. We will implement a secure authentication system using JWT (JSON Web Tokens) and start building out the shopping cart functionality, persisting it in Redis for a fast user experience.
+
+---
+
+# Week 1, Day 3 — E-commerce Authentication & Cart Persistence
+---
+🎯 **Feature Built**
+Implemented a secure user authentication system with JWT. Created user registration and login endpoints. Implemented a Redis-backed shopping cart to ensure high performance and session-based persistence.
+
+🎬 **Animation Details**
+N/A. This work is foundational for the e-commerce side, enabling us to handle user sessions before we can build a personalized, animated user experience.
+
+💡 **Engineering Decisions**
+- **JWT**: Chosen for its stateless nature, which is ideal for a scalable API. It offloads session management from the server.
+- **Bcrypt**: A strong hashing algorithm to protect user passwords, a non-negotiable security practice.
+- **Redis**: Selected for cart persistence to leverage its in-memory speed. This is a crucial performance optimization, as cart operations are frequent and latency-sensitive. It also allows us to handle temporary data without cluttering our main MongoDB database.
+
+⚡ **Performance Results**
+Initial performance is excellent. Cart operations are now in-memory, bypassing slower disk I/O. The `redis-benchmark` tool could be used to quantify this performance gain in the future.
+
+✅ **Functionality Working**
+Users can register and log in, receiving a JWT. Protected routes (like our cart endpoints) correctly validate the token. A user's cart is successfully stored in and retrieved from Redis.
+
+🔒 **Security Additions**
+- **Password Hashing**: Passwords are no longer stored in plain text.
+- **JWT**: Ensures that API requests are authenticated and authorized via a secure, signed token.
+- **Middleware**: The `protect` middleware centralizes authentication logic, preventing unauthorized access to protected routes.
+
+🧪 **Tests**
+Manually tested user registration and login endpoints with cURL. Used the returned JWT to successfully add an item to the cart and retrieve it, confirming the authentication flow works.
+
+📊 **Logs & Monitoring**
+`morgan` logs each auth and cart API call. Redis connection status is logged at startup.
+
+🐳 **Docker & CI Status**
+`docker-compose up` now brings up three services: `mongo`, `redis`, and our `server`. All containers are successfully communicating.
+
+🗂️ **Git Summary**
+- Branch: `main`
+- Commit: `feat: implement JWT auth and Redis-based cart persistence`
+
+🚀 **Production Considerations**
+- For better security, we would implement refresh tokens to prevent JWT expiration issues and force re-authentication periodically.
+- We would also use a more sophisticated error-handling middleware.
+- Redis could be made more resilient with replication and persistence settings.
+
+📈 **Tomorrow's Focus**
+**Day 4: Three.js Scene Setup + WebGL Optimization + Product Viewer**. We will shift our focus to the frontend. We'll set up a basic React application, configure a Three.js scene, and build our first interactive 3D product viewer. We'll also start applying core WebGL optimization principles.

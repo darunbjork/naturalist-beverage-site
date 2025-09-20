@@ -7,6 +7,8 @@ const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
 const productRoutes = require('./routes/productRoutes');
+const authRoutes = require('./routes/authRoutes');
+const cartRoutes = require('./routes/cartRoutes');
 
 // Load environment variables from .env file
 dotenv.config();
@@ -37,6 +39,8 @@ app.get('/', (req, res) => {
 
 // Mount the router
 app.use('/api/products', productRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/cart', cartRoutes);
 
 // --- Server Start ---
 app.listen(PORT, () => {
