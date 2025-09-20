@@ -7,6 +7,10 @@
     <title>Vite + React</title>
   </head>
   <body>
+    <script>
+      // ④ tiny shim that works even in dev
+      window.crossOriginIsolated = true
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

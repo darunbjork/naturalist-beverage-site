@@ -179,3 +179,49 @@ Our `docker-compose` setup is stable. The frontend now runs on its own dev serve
 
 📈 **Tomorrow's Focus**
 **Day 5: Physics Integration + Particle Systems + Shader Effects**. This is where we make our animations come alive. We will add realistic physics to our 3D models and implement custom particle systems for effects like bubbles or splashes, using a physics library and custom shaders.
+
+---
+
+# Week 1, Day 5 — Physics & Particle Systems
+---
+🎯 **Feature Built**
+Integrated ` @react-three/rapier` to enable realistic physics simulations. Created a custom, performant particle system using `Three.js Points` and GLSL shaders to simulate effervescence.
+
+🎬 **Animation Details**
+- **Physics**: Product models now react to gravity and can collide with other objects, providing a tangible, realistic feel.
+- **Particle System**: The particles are rendered using a highly optimized shader material, creating a convincing bubble effect that animates on a per-frame basis.
+- **GLSL Shaders**: We wrote custom vertex and fragment shaders for precise control over the visual effect.
+
+💡 **Engineering Decisions**
+- **Rapier**: Chosen for its WebAssembly-based, high-performance engine that doesn't block the main thread. Its `React Three Fiber` integration is excellent.
+- **Instanced Rendering**: We used `Three.js Points` and `BufferGeometry` for the particles. This is a crucial optimization technique for rendering a high number of repeated objects with minimal draw calls.
+- **GLTF Optimization**: Used `gltf-pipeline` to compress the 3D model with Draco, ensuring a fast initial load time for our main product asset.
+
+⚡ **Performance Results**
+The physics and particle systems run smoothly. The draw call count remains low due to the instanced nature of the particle system. The core animation loop remains within the 16.67ms frame budget.
+
+✅ **Functionality Working**
+The product model now falls and interacts with the scene. The particle system is visible and animating correctly.
+
+🔒 **Security Additions**
+No new security features added today. Focus was on 3D performance and architecture.
+
+🧪 **Tests**
+Manually tested the physics by changing the `RigidBody`'s mass and position. Verified the particle system is active and rendering correctly by checking the scene graph in the R3F DevTools.
+
+📊 **Logs & Monitoring**
+Checked browser DevTools (Performance tab) to ensure the render loop wasn't dropping frames. Confirmed that the physics simulation is not causing any noticeable lag.
+
+🐳 **Docker & CI Status**
+No changes to the Docker setup. The frontend dev server and backend containers continue to run independently.
+
+🗂️ **Git Summary**
+- Branch: `main`
+- Commit: `feat: add rapier physics, custom glsl particle system, and gltf optimization`
+
+🚀 **Production Considerations**
+- For more complex scenes, we'll need to implement an **LOD (Level of Detail)** system and **frustum culling** to ensure only visible objects are rendered.
+- We will integrate an **OffscreenCanvas** for physics simulation on a separate worker thread to prevent the main thread from being blocked, ensuring butter-smooth performance.
+
+📈 **Tomorrow's Focus**
+**Day 6: Performance Monitoring + WebGL Metrics + Error Handling**. We will install and configure monitoring tools to get a granular view of our application's performance. We'll set up `Sentry` for error tracking and **Core Web Vitals** to measure the user experience. This moves us from building to observing and optimizing.

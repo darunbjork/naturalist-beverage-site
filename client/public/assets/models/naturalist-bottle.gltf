@@ -1,0 +1,62 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Khronos glTF Blender I/O"
+  },
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "type": "VEC3"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 96,
+      "byteOffset": 0
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 96,
+      "uri": "data:application/octet-stream;base64,AAABAAIAAQADAAEAAwACAAQABQACAAUABgAEAAcABgAHAAgABwAIAAkACAAJAAoACQAJAAUACgALAAoACwAMAAwADQALAA0ADgAMAA4ADwAPAA8AEAAQABEAEQASABIAEwASABMAFAAUABUAFQAWABYAFwAWABcAGAAXABgAGQAaABkAGwAbABwAHQAcAB0AHgAeAB8AHwAgACEAIQAiACIAIwAiACMAJAAlACUAIgAmACYAJwAmACcAKAAoACkAKAApACoAKgArACoAKwAsACwALQAoAC0ALgAuAC8ALgAvADAAMAAxADEAMgAyADMANAA0ADUANgA2ADcAOAA4ADkAOgA6ADsAOwA8ADwAPQA8AD0APgA+AD8APgA/AEAAPwBAAEEAQABBAEIAQgBDAEMARABDAEQARQBFAEYARQBGAEcARgBHAEgASABJAEgASQBKAEoASwBKAEsATABMAE0ATABNAE4ATgBPAD4ATwBQAE8AUABRAFEAUgBRAFIAUwBSAFMAVABTAFUAVQBWAFYAVwBWAFcAWABXAFgAWQBZAFoAWQBaAFsAWwBcAFsAXQBcAF0AXgBeAF8AXgBfAGAAYABhAGEAYgBhAGMAYgBjAGQAYwBkAGUAYwBlAGYAZQBmAGcAZwBoAGcAaABpAGgAaQBqAGkAaQBqAGsA",
+      "name": "Cube"
+    }
+  ]
+}
